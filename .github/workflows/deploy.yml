@@ -1,0 +1,74 @@
+# Workflow name shown in the "Actions" tab of your GitHub repository
+name: Deploy LearnHub to GitHub Pages
+
+# ---------------------------------------------------------------
+# TRIGGERS: when should this workflow run?
+# ---------------------------------------------------------------
+on:
+  # Run automatically on every push to the main branch
+  push:
+    branches: ["main"]
+
+  # Also allow running it manually from the Actions tab (handy for re-deploys)
+  workflow_dispatch:
+
+# ---------------------------------------------------------------
+# PERMISSIONS: least-privilege access for the automatic GITHUB_TOKEN
+# ---------------------------------------------------------------
+permissions:
+  contents: read    # needed to check out (download) the repository code
+  pages: write      # needed to publish to GitHub Pages
+  id-token: write   # needed so the deploy action can verify the deployment source (OIDC)
+
+# ---------------------------------------------------------------
+# CONCURRENCY: avoid overlapping deployments
+# ---------------------------------------------------------------
+concurrency:
+  group: "pages"
+  cancel-in-progress: false   # let an in-progress deployment finish; queue the newest one
+
+# ---------------------------------------------------------------
+# JOBS
+# ---------------------------------------------------------------
+jobs:
+  # ----- Job 1: package the static site -----
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # Step 1: download the repository files onto the runner
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Step 2: enable/configure GitHub Pages for this repository
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      # Step 3: copy ONLY the website files into a clean "_site" folder
+      # (keeps README.md, .github/ and other repo files out of the published site)
+      - name: Prepare site files
+        run: |
+          mkdir _site
+          cp index.html style.css script.js _site/
+
+      # Step 4: zip the "_site" folder and upload it as a Pages artifact
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+  # ----- Job 2: publish the artifact to GitHub Pages -----
+  deploy:
+    needs: build   # only runs if the build job succeeded
+
+    # The "github-pages" environment is created automatically by GitHub.
+    # It records each deployment and exposes the live site URL.
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    runs-on: ubuntu-latest
+    steps:
+      # Step 5: publish the uploaded artifact to GitHub Pages
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

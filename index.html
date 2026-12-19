@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="LearnHub – a modern student learning platform with courses in programming, design, business and more." />
+  <title>LearnHub – Student Learning Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ HEADER / NAVBAR ============ -->
+  <header class="header" id="header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="#home" class="logo" aria-label="LearnHub home">
+        <span class="logo-icon">🎓</span>
+        <span class="logo-text">Learn<span>Hub</span></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#courses" class="nav-link">Courses</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+        <li><a href="#courses" class="btn btn-small nav-cta">Get Started</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="blob blob-1"></span>
+        <span class="blob blob-2"></span>
+      </div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="badge">🚀 New courses added every month</span>
+          <h1>Learn new skills.<br /><span class="gradient-text">Build your future.</span></h1>
+          <p class="hero-sub">
+            LearnHub gives students access to hands-on, beginner-friendly courses in
+            programming, design, data and business — learn at your own pace, anywhere.
+          </p>
+          <div class="hero-actions">
+            <a href="#courses" class="btn btn-primary">Explore Courses</a>
+            <a href="#about" class="btn btn-outline">Learn More</a>
+          </div>
+          <ul class="hero-stats">
+            <li><strong data-count="12000">0</strong><span>Active students</span></li>
+            <li><strong data-count="150">0</strong><span>Video lessons</span></li>
+            <li><strong data-count="98">0</strong><span>% satisfaction</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-card hero-card-main">
+            <div class="hc-icon">💻</div>
+            <h3>Web Development</h3>
+            <p>Lesson 4 of 12</p>
+            <div class="progress"><span style="width: 68%"></span></div>
+          </div>
+          <div class="hero-card hero-card-float float-1">
+            <span>🏆</span> Certificate earned
+          </div>
+          <div class="hero-card hero-card-float float-2">
+            <span>🔥</span> 7-day streak
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COURSES ============ -->
+    <section class="section" id="courses">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Our Courses</span>
+          <h2>Find the perfect course for you</h2>
+          <p>Search by keyword or filter by category to discover what to learn next.</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <label for="searchInput" class="sr-only">Search courses</label>
+            <input type="search" id="searchInput" placeholder="Search courses (e.g. Python, design)…" autocomplete="off" />
+          </div>
+          <div class="filters" id="filters" role="group" aria-label="Filter by category">
+            <button class="filter-btn active" data-category="all">All</button>
+            <button class="filter-btn" data-category="Programming">Programming</button>
+            <button class="filter-btn" data-category="Design">Design</button>
+            <button class="filter-btn" data-category="Data Science">Data Science</button>
+            <button class="filter-btn" data-category="Business">Business</button>
+          </div>
+        </div>
+
+        <p class="results-count" id="resultsCount" aria-live="polite"></p>
+
+        <div class="course-grid" id="courseGrid">
+          <!-- Course cards are rendered by script.js -->
+        </div>
+
+        <div class="no-results" id="noResults" hidden>
+          <div class="no-results-icon">😕</div>
+          <h3>No courses found</h3>
+          <p>Try a different keyword or choose another category.</p>
+          <button class="btn btn-outline" id="resetFilters">Reset filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section section-alt" id="about">
+      <div class="container about-grid">
+        <div class="about-visual" aria-hidden="true">
+          <div class="about-card ac-1"><span>📚</span><strong>150+</strong><small>Lessons</small></div>
+          <div class="about-card ac-2"><span>👩‍🏫</span><strong>40+</strong><small>Expert mentors</small></div>
+          <div class="about-card ac-3"><span>🌍</span><strong>60+</strong><small>Countries</small></div>
+        </div>
+        <div class="about-content">
+          <span class="eyebrow">About LearnHub</span>
+          <h2>Education that fits your life</h2>
+          <p>
+            LearnHub was created to make quality education simple, affordable and
+            accessible to every student. Our courses are designed by industry
+            professionals and focus on practical, real-world skills.
+          </p>
+          <ul class="feature-list">
+            <li><span class="check">✓</span><div><strong>Learn at your own pace</strong><p>Study anytime on any device — no deadlines, no pressure.</p></div></li>
+            <li><span class="check">✓</span><div><strong>Project-based learning</strong><p>Build real projects that you can add to your portfolio.</p></div></li>
+            <li><span class="check">✓</span><div><strong>Supportive community</strong><p>Get help from mentors and fellow students whenever you're stuck.</p></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="eyebrow">Contact Us</span>
+          <h2>We'd love to hear from you</h2>
+          <p>Have a question about a course or need help getting started? Send us a message and we'll reply within 24 hours.</p>
+          <ul class="contact-list">
+            <li><span>📧</span> support@learnhub.example</li>
+            <li><span>📞</span> +1 (555) 123-4567</li>
+            <li><span>📍</span> 123 Learning Street, Education City</li>
+          </ul>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" placeholder="Jane Doe" autocomplete="name" />
+            <small class="error" id="nameError"></small>
+          </div>
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" placeholder="jane@example.com" autocomplete="email" />
+            <small class="error" id="emailError"></small>
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="How can we help?" />
+            <small class="error" id="subjectError"></small>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Write your message here…"></textarea>
+            <small class="error" id="messageError"></small>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+          <p class="form-success" id="formSuccess" role="status" hidden>✅ Thank you! Your message has been validated successfully. (Demo form – no data is sent.)</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo logo-light">
+          <span class="logo-icon">🎓</span>
+          <span class="logo-text">Learn<span>Hub</span></span>
+        </a>
+        <p>Empowering students to learn, grow and succeed — one lesson at a time.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#courses" data-jump="Programming">Programming</a></li>
+          <li><a href="#courses" data-jump="Design">Design</a></li>
+          <li><a href="#courses" data-jump="Data Science">Data Science</a></li>
+          <li><a href="#courses" data-jump="Business">Business</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Stay Updated</h4>
+        <p>New courses and study tips, straight to your inbox.</p>
+        <form class="newsletter" id="newsletterForm" novalidate>
+          <label for="newsletterEmail" class="sr-only">Email for newsletter</label>
+          <input type="email" id="newsletterEmail" placeholder="Your email" />
+          <button type="submit" aria-label="Subscribe">→</button>
+        </form>
+        <small class="newsletter-msg" id="newsletterMsg" role="status"></small>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© <span id="year"></span> LearnHub. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
